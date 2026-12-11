@@ -207,12 +207,9 @@ public abstract class AttributeAffixMixin extends Affix implements IExtendedAttr
 
         if (inst != null && inst.attr() != null) {
             cir.setReturnValue(apotheoticAdditionsCompat$formatAugmentingText(inst, level));
-        } else if (this.modifiers != null && this.modifiers.containsKey(rarity)) {
-            // fallback to original if couldn't construct
-            return;
-        } else {
-            cir.setReturnValue(Component.empty());
         }
+        // If no modifier could be constructed (e.g. non-expanded rarity on Soul items),
+        // let the original method and other mods' mixins (such as apotheosis-self-affix) handle fallback.
     }
 
     @Unique

@@ -1,5 +1,6 @@
 package dev.apotheotic_additions_compat.logic;
 
+import com.google.common.collect.ImmutableMap;
 import dev.apotheotic_additions_compat.ApotheoticAdditionsCompat;
 import dev.apotheotic_additions_compat.config.ModConfig;
 import dev.apotheotic_additions_compat.mixin.AttributeAffixAccessor;
@@ -205,6 +206,17 @@ public class AffixDynamicExpander {
             }
         }
 
+        if (addedAny) {
+            Map<LootRarity, StepFunction> mergedValues = new HashMap<>(values);
+            mergedValues.putAll(extendedAffix.apotheoticAdditionsCompat$getExtraValues());
+            accessor.setValues(ImmutableMap.copyOf(mergedValues));
+
+            Map<LootRarity, AttributeAffix.ModifierInst> origMods = accessor.getModifiers();
+            Map<LootRarity, AttributeAffix.ModifierInst> mergedMods = origMods != null ? new HashMap<>(origMods) : new HashMap<>();
+            mergedMods.putAll(extendedAffix.apotheoticAdditionsCompat$getExtraModifiers());
+            accessor.setModifiers(ImmutableMap.copyOf(mergedMods));
+        }
+
         if (addedAny && ModConfig.COMMON.logExpansion.get() && !addedRaritiesLog.isEmpty()) {
             ApotheoticAdditionsCompat.LOGGER.debug("Expanded AttributeAffix [{}] based on base rarity [{}]: added [{}]",
                     affixId, RarityRegistry.INSTANCE.getKey(baseRarity), String.join(", ", addedRaritiesLog));
@@ -273,6 +285,12 @@ public class AffixDynamicExpander {
                 addedRaritiesLog.add(String.format("%s (dur:%.0f-%.0f ticks, amp:%.0f, cd:%d ticks)",
                         rName, scaledData.duration().min(), scaledData.duration().max(), scaledData.amplifier().max(), scaledData.cooldown()));
             }
+        }
+
+        if (addedAny) {
+            Map<LootRarity, PotionAffix.EffectData> mergedValues = new HashMap<>(values);
+            mergedValues.putAll(extendedAffix.apotheoticAdditionsCompat$getExtraValues());
+            accessor.setValues(ImmutableMap.copyOf(mergedValues));
         }
 
         if (addedAny && ModConfig.COMMON.logExpansion.get() && !addedRaritiesLog.isEmpty()) {

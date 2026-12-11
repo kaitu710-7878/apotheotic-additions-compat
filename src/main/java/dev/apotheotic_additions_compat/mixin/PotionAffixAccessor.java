@@ -5,6 +5,7 @@ import dev.shadowsoffire.apotheosis.adventure.loot.LootCategory;
 import dev.shadowsoffire.apotheosis.adventure.loot.LootRarity;
 import net.minecraft.world.effect.MobEffect;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 import java.util.Map;
@@ -21,6 +22,10 @@ public interface PotionAffixAccessor {
 
     @Accessor("values")
     Map<LootRarity, PotionAffix.EffectData> getValues();
+
+    @Mutable
+    @Accessor("values")
+    void setValues(Map<LootRarity, PotionAffix.EffectData> values);
 
     @Accessor("cooldown")
     int getCooldown();

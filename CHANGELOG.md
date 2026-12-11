@@ -7,6 +7,13 @@
 <a name="english"></a>
 ## English
 
+### [1.3.5] - 2026-12-11
+#### Fixed
+- **Fixed Augmenting Table Crash with `apotheosis-self-affix` (Soul Items)**:
+  - Fixed a `NoSuchElementException: No value present` crash in `AugmentingScreen.computeAlternatives` when placing a Soul item with Legendary (or lower) affixes into the Augmenting Table.
+  - `AttributeAffixMixin.getAugmentingText` was returning `Component.empty()` and cancelling when no expanded modifier existed for the given rarity, and expanded rarities were stored only in auxiliary maps rather than the affix's primary `values` / `modifiers` maps, causing `apotheosis-self-affix`'s Mixin to treat expanded affixes as unsupported and emit `Component.empty()`.
+  - Removed the empty fallback in `AttributeAffixMixin` and synchronized expanded rarities directly into `AttributeAffix.values` / `modifiers` and `PotionAffix.values` so companion mods consistently recognize them.
+
 ### [1.3.4] - 2026-11-08
 #### Fixed & Resolved
 - **Fixed Dynamic Potion Affix Registration Failure**:
@@ -103,6 +110,12 @@
 
 <a name="japanese"></a>
 ## 日本語
+
+### [1.3.5] - 2026-12-11
+#### 修正
+- **`apotheosis-self-affix` 併用時の補強テーブルクラッシュを修正**:
+  - `apotheosis-self-affix` の「魂」アイテムにレジェンダリー等のアフィックスを付与して補強テーブルのスロットに入れた際、`AugmentingScreen.computeAlternatives` で `NoSuchElementException: No value present` が発生してクラッシュする不具合を修正。
+  - `AttributeAffixMixin.getAugmentingText` が未拡張レアリティ時に `Component.empty()` を返して処理をキャンセルしていた問題、および拡張済みレアリティが元の `values` / `modifiers` マップに反映されていなかったため `apotheosis-self-affix` 側が「未対応」と誤認して `Component.empty()` を返していた問題を解消。空コンポーネント返却を廃止し、拡張データを `AttributeAffix.values` / `modifiers` および `PotionAffix.values` へ直接同期するよう改修。
 
 ### [1.3.4] - 2026-11-08
 #### 修正・不具合解消
